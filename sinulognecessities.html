@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Route Explorer | Colors of the Philippines</title>
+
+    <link rel="stylesheet" href="route-explorer.css">
+    <link rel="stylesheet" href="darkmode.css">
+    <script src="darkmode.js" defer></script>
+
+    <link href="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css" rel="stylesheet">
+    <script src="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+    <a href="sinulogmain.html" class="back-btn" aria-label="Go back">➜</a>
+</header>
+
+<main class="container">
+    <section class="heading">
+        <p class="eyebrow">DISCOVER WHAT'S AROUND YOU</p>
+        <h1>Necessities Map</h1>
+        <p>Find useful places around your accommodation or Sinulog Festival.</p>
+    </section>
+
+    <nav class="page-switch">
+        <button class="switch-button active" data-page="accommodationsPage" type="button">Accommodations</button>
+        <button class="switch-button" data-page="destinationPage" type="button">Festival / Place / Food</button>
+    </nav>
+
+    <!-- PAGE 1: ACCOMMODATIONS -->
+    <section id="accommodationsPage" class="page-section active">
+        <div class="content-card">
+            <div class="section-intro">
+                <span class="section-number">01</span>
+                <div>
+                    <h2>Accommodation</h2>
+                    <p>Choose one of the five Cebu accommodations to see nearby necessities.</p>
+                </div>
+            </div>
+
+            <label for="accommodationSelect">Available accommodations</label>
+            <select id="accommodationSelect">
+                <option value="" selected disabled>Choose an accommodation</option>
+                <option value="goldenPeak">Golden Peak Hotel &amp; Suites</option>
+                <option value="tomsCabin">Tom's Cabin Hotel</option>
+                <option value="fuenteHotel">Fuente Hotel de Cebu</option>
+                <option value="stMark">St. Mark Hotel</option>
+                <option value="pillowsHotel">Pillows Hotel Cebu</option>
+            </select>
+
+            <div class="selected-location">
+                <div>
+                    <span class="mini-label">SELECTED ACCOMMODATION</span>
+                    <h3 id="accommodationName">No accommodation selected</h3>
+                    <p id="accommodationDescription">Choose an accommodation above to load its nearby places.</p>
+                    <p class="data-note" id="accommodationRate"></p>
+                </div>
+                <span class="location-symbol">⌂</span>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <div class="section-heading-row">
+                <div>
+                    <h2>Nearby necessities</h2>
+                    <p>Select a place to display its route from your accommodation.</p>
+                </div>
+                <span class="result-count" id="accommodationCount">0 places</span>
+            </div>
+            <div id="accommodationPlaces" class="place-grid">
+                <p class="empty-message">Choose an accommodation to view nearby necessities.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 2: SINULOG DESTINATION -->
+    <section id="destinationPage" class="page-section">
+        <div class="content-card">
+            <div class="section-intro">
+                <span class="section-number">02</span>
+                <div>
+                    <h2>Sinulog Festival</h2>
+                    <p>Explore useful places around the festival's selected destination.</p>
+                </div>
+            </div>
+
+            <div class="selected-location">
+                <div>
+                    <span class="mini-label">FIXED FESTIVAL DESTINATION</span>
+                    <h3 id="festivalName">Cebu City Sports Center (Abellana)</h3>
+                    <p>R. Landon Street, Cebu City, Cebu, Philippines</p>
+                </div>
+                <span class="location-symbol">✦</span>
+            </div>
+        </div>
+
+        <div class="content-card">
+            <div class="section-heading-row">
+                <div>
+                    <h2>Nearby necessities</h2>
+                    <p>Select a place to display its route from the festival destination.</p>
+                </div>
+                <span class="result-count" id="destinationCount">0 places</span>
+            </div>
+            <div id="destinationPlaces" class="place-grid"></div>
+        </div>
+    </section>
+
+    <!-- SHARED MAP -->
+    <section class="map-card">
+        <div class="map-heading">
+            <div>
+                <p class="eyebrow">YOUR SELECTED LOCATION</p>
+                <h2 id="mapTitle">Route map</h2>
+                <p id="mapDescription">Choose an accommodation or switch to Sinulog Festival to begin.</p>
+            </div>
+            <button id="googleMapsButton" class="google-button" type="button" disabled>
+                Open in Google Maps ↗
+            </button>
+        </div>
+
+        <div id="map"></div>
+
+        <div class="legend">
+            <span><i class="dot yellow"></i> Main location</span>
+            <span><i class="dot blue"></i> Nearby necessities</span>
+            <span><i class="dot violet"></i> Selected place</span>
+            <span><i class="line red-line"></i> Route</span>
+        </div>
+    </section>
+
+    <!-- SELECTED PLACE INFORMATION -->
+    <section class="content-card details-card" id="placeDetails" aria-live="polite">
+        <div class="details-empty">
+            <span class="details-icon">✦</span>
+            <div>
+                <h2>Place information</h2>
+                <p>Select a nearby necessity to view its category tags and route details.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script>
+/* =========================================================
+   LOCATION DATA
+   Coordinates use [longitude, latitude] for MapLibre.
+   Pins are approximate map points. Check the place in
+   Google Maps before using the route for actual travel.
+========================================================= */
+
+const accommodations = {
+    goldenPeak: {
+        name: "Golden Peak Hotel & Suites",
+        description: "Gorordo Avenue corner N. Escario Street, Cebu City.",
+        rate: "Estimated room rate supplied for this project: ₱1,550–₱1,850 per night.",
+        coordinates: [123.90072, 10.31884],
+        necessities: [
+            {
+                name: "Ayala Center Cebu – Metro Supermarket",
+                category: "Grocery Store",
+                tags: ["Groceries", "Shopping", "Daily Essentials"],
+                coordinates: [123.9050, 10.3187]
+            },
+            {
+                name: "Cebu Doctors' University Hospital",
+                category: "Hospital",
+                tags: ["Healthcare", "Medical", "Emergency"],
+                coordinates: [123.8960, 10.3160]
+            },
+            {
+                name: "Redemptorist Church",
+                category: "Church",
+                tags: ["Church", "Religious Site", "Landmark"],
+                coordinates: [123.8986, 10.3167]
+            },
+            {
+                name: "Ayala Center Cebu",
+                category: "Shopping Mall",
+                tags: ["Shopping", "Food", "Daily Essentials"],
+                coordinates: [123.9052, 10.3182]
+            },
+            {
+                name: "Cebu Business Park Dining Area",
+                category: "Restaurant Area",
+                tags: ["Food", "Dining", "Restaurants"],
+                coordinates: [123.9040, 10.3200]
+            }
+        ]
+    },
+
+    tomsCabin: {
+        name: "Tom's Cabin Hotel",
+        description: "M. P. Yap Street, Capitol Site, Cebu City.",
+        rate: "Estimated room rate supplied for this project: ₱950–₱1,100 per night.",
+        coordinates: [123.8951, 10.3144],
+        necessities: [
+            {
+                name: "Cebu Doctors' University Hospital",
+                category: "Hospital",
+                tags: ["Healthcare", "Medical", "Emergency"],
+                coordinates: [123.8960, 10.3160]
+            },
+            {
+                name: "Doctor's Choice Pharmacy",
+                category: "Pharmacy",
+                tags: ["Medicine", "Healthcare", "Pharmacy"],
+                coordinates: [123.8945, 10.3151]
+            },
+            {
+                name: "Mercury Drug – Capitol Site Area",
+                category: "Pharmacy",
+                tags: ["Medicine", "Healthcare", "Daily Essentials"],
+                coordinates: [123.8958, 10.3156]
+            },
+            {
+                name: "Rizal Memorial Library and Museum",
+                category: "Public Facility",
+                tags: ["Public Service", "Library", "Landmark"],
+                coordinates: [123.8932, 10.3135]
+            },
+            {
+                name: "Restaurants along M. P. Yap Street",
+                category: "Restaurant Area",
+                tags: ["Food", "Dining", "Restaurants"],
+                coordinates: [123.8946, 10.3140]
+            }
+        ]
+    },
+
+    fuenteHotel: {
+        name: "Fuente Hotel de Cebu",
+        description: "0175 Don Julio Llorente Street, Cebu City.",
+        rate: "Estimated room rate supplied for this project: ₱1,050–₱1,300 per night.",
+        coordinates: [123.8945, 10.3122],
+        necessities: [
+            {
+                name: "Robinsons Fuente",
+                category: "Shopping Mall",
+                tags: ["Groceries", "Shopping", "Daily Essentials"],
+                coordinates: [123.8941, 10.3100]
+            },
+            {
+                name: "Chong Hua Hospital",
+                category: "Hospital",
+                tags: ["Healthcare", "Medical", "Emergency"],
+                coordinates: [123.8940, 10.3120]
+            },
+            {
+                name: "Fuente Osmeña Circle",
+                category: "Public Space",
+                tags: ["Landmark", "Public Space", "Rest Area"],
+                coordinates: [123.8936, 10.3104]
+            },
+            {
+                name: "Mercury Drug – Fuente Osmeña",
+                category: "Pharmacy",
+                tags: ["Medicine", "Healthcare", "Pharmacy"],
+                coordinates: [123.8939, 10.3107]
+            },
+            {
+                name: "Mango Square Dining Area",
+                category: "Restaurant Area",
+                tags: ["Food", "Dining", "Restaurants"],
+                coordinates: [123.8960, 10.3127]
+            }
+        ]
+    },
+
+    stMark: {
+        name: "St. Mark Hotel",
+        description: "Queens Road, Redemptorist Plaza, Cebu City.",
+        rate: "Estimated room rate supplied for this project: ₱1,300–₱1,500 per night.",
+        coordinates: [123.8974, 10.3162],
+        necessities: [
+            {
+                name: "Redemptorist Church",
+                category: "Church",
+                tags: ["Church", "Religious Site", "Landmark"],
+                coordinates: [123.8986, 10.3167]
+            },
+            {
+                name: "Cebu Doctors' University Hospital",
+                category: "Hospital",
+                tags: ["Healthcare", "Medical", "Emergency"],
+                coordinates: [123.8960, 10.3160]
+            },
+            {
+                name: "Ayala Center Cebu",
+                category: "Shopping Mall",
+                tags: ["Shopping", "Food", "Daily Essentials"],
+                coordinates: [123.9052, 10.3182]
+            },
+            {
+                name: "Fuente Osmeña Circle",
+                category: "Public Space",
+                tags: ["Landmark", "Public Space", "Rest Area"],
+                coordinates: [123.8936, 10.3104]
+            },
+            {
+                name: "Restaurants near Redemptorist Plaza",
+                category: "Restaurant Area",
+                tags: ["Food", "Dining", "Restaurants"],
+                coordinates: [123.8982, 10.3153]
+            }
+        ]
+    },
+
+    pillowsHotel: {
+        name: "Pillows Hotel Cebu",
+        description: "208 Gov. M. Roa Street, Capitol Site, Cebu City.",
+        rate: "Estimated room rate supplied for this project: ₱1,300–₱1,500 per night.",
+        coordinates: [123.8951, 10.3133],
+        necessities: [
+            {
+                name: "Hi-Precision Laboratory 2",
+                category: "Medical Laboratory",
+                tags: ["Healthcare", "Medical", "Laboratory"],
+                coordinates: [123.8950, 10.3135]
+            },
+            {
+                name: "Complete Solution Pharmacy",
+                category: "Pharmacy",
+                tags: ["Medicine", "Healthcare", "Pharmacy"],
+                coordinates: [123.8945, 10.3125]
+            },
+            {
+                name: "Fuente Osmeña Circle",
+                category: "Public Space",
+                tags: ["Landmark", "Public Space", "Rest Area"],
+                coordinates: [123.8936, 10.3104]
+            },
+            {
+                name: "Robinsons Fuente",
+                category: "Shopping Mall",
+                tags: ["Groceries", "Shopping", "Daily Essentials"],
+                coordinates: [123.8941, 10.3100]
+            },
+            {
+                name: "Restaurants near Fuente Osmeña",
+                category: "Restaurant Area",
+                tags: ["Food", "Dining", "Restaurants"],
+                coordinates: [123.8957, 10.3118]
+            }
+        ]
+    }
+};
+
+/* Fixed Sinulog destination: Cebu City Sports Center / Abellana. */
+const fixedDestination = {
+    name: "Cebu City Sports Center (Abellana)",
+    coordinates: [123.8936, 10.3079],
+    necessities: [
+        {
+            name: "Cebu City Medical Center",
+            category: "Hospital",
+            tags: ["Healthcare", "Medical", "Emergency"],
+            coordinates: [123.8918, 10.3065]
+        },
+        {
+            name: "JL Pharmacy – J. Alcantara Street",
+            category: "Pharmacy",
+            tags: ["Medicine", "Healthcare", "Pharmacy"],
+            coordinates: [123.8922, 10.3070]
+        },
+        {
+            name: "Pahina Central Fire Sub-station",
+            category: "Fire Station",
+            tags: ["Public Safety", "Emergency", "Fire Service"],
+            coordinates: [123.8910, 10.3060]
+        },
+        {
+            name: "Fuente Police Station",
+            category: "Police Station",
+            tags: ["Public Safety", "Police", "Emergency"],
+            coordinates: [123.8948, 10.3100]
+        },
+        {
+            name: "Food Stalls and Restaurants near J. Alcantara Street",
+            category: "Restaurant Area",
+            tags: ["Food", "Dining", "Local Food"],
+            coordinates: [123.8927, 10.3071]
+        },
+        {
+            name: "Robinsons Fuente",
+            category: "Shopping Mall",
+            tags: ["Groceries", "Shopping", "Daily Essentials"],
+            coordinates: [123.8941, 10.3100]
+        }
+    ]
+};
+
+/* =========================================================
+   MAP SETUP
+========================================================= */
+
+const map = new maplibregl.Map({
+    container: "map",
+    style: "https://tiles.openfreemap.org/styles/liberty",
+    center: [123.8936, 10.3079],
+    zoom: 14
+});
+
+map.addControl(new maplibregl.NavigationControl(), "top-right");
+
+let markers = [];
+let currentMainLocation = null;
+let currentNecessities = [];
+let currentMode = "accommodation";
+let currentGoogleMapsUrl = "";
+let routeRequestNumber = 0;
+
+function clearMarkers() {
+    markers.forEach(marker => marker.remove());
+    markers = [];
+}
+
+function clearRouteLine() {
+    if (map.getLayer("selected-route-line")) {
+        map.removeLayer("selected-route-line");
+    }
+    if (map.getSource("selected-route")) {
+        map.removeSource("selected-route");
+    }
+}
+
+function addMarker(coordinates, label, color) {
+    const element = document.createElement("div");
+    element.className = "map-marker " + color;
+    element.title = label;
+
+    const marker = new maplibregl.Marker({ element })
+        .setLngLat(coordinates)
+        .setPopup(new maplibregl.Popup({ offset: 15 }).setText(label))
+        .addTo(map);
+
+    markers.push(marker);
+}
+
+function showLocationMarkers(mainLocation, necessities, selectedPlace = null) {
+    clearMarkers();
+    addMarker(mainLocation.coordinates, mainLocation.name, "marker-yellow");
+
+    necessities.forEach(place => {
+        addMarker(place.coordinates, place.name, "marker-blue");
+    });
+
+    if (selectedPlace) {
+        addMarker(selectedPlace.coordinates, selectedPlace.name, "marker-violet");
+    }
+
+    const bounds = new maplibregl.LngLatBounds();
+    bounds.extend(mainLocation.coordinates);
+
+    if (selectedPlace) {
+        bounds.extend(selectedPlace.coordinates);
+    } else {
+        necessities.forEach(place => bounds.extend(place.coordinates));
+    }
+
+    map.fitBounds(bounds, {
+        padding: 75,
+        maxZoom: selectedPlace ? 15 : 14,
+        duration: 700
+    });
+}
+
+/* Draws a road route from the main location to the selected place. */
+async function drawRoadRoute(start, end) {
+    const thisRequest = ++routeRequestNumber;
+
+    const url =
+        "https://router.project-osrm.org/route/v1/driving/" +
+        start.join(",") + ";" + end.join(",") +
+        "?overview=full&geometries=geojson";
+
+    try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error("Routing service unavailable");
+
+        const data = await response.json();
+        if (!data.routes || !data.routes.length) {
+            throw new Error("No route found");
+        }
+
+        /* Ignore an older response if the user selected another place. */
+        if (thisRequest !== routeRequestNumber) return null;
+
+        const feature = {
+            type: "Feature",
+            properties: {},
+            geometry: data.routes[0].geometry
+        };
+
+        const existingSource = map.getSource("selected-route");
+
+        if (existingSource) {
+            existingSource.setData(feature);
+        } else {
+            map.addSource("selected-route", {
+                type: "geojson",
+                data: feature
+            });
+
+            map.addLayer({
+                id: "selected-route-line",
+                type: "line",
+                source: "selected-route",
+                layout: {
+                    "line-join": "round",
+                    "line-cap": "round"
+                },
+                paint: {
+                    "line-color": "#D94141",
+                    "line-width": 5,
+                    "line-opacity": 0.9
+                }
+            });
+        }
+
+        return data.routes[0];
+    } catch (error) {
+        console.warn("Could not draw road route:", error);
+        return null;
+    }
+}
+
+function setGoogleMapsRoute(origin, destination) {
+    const url = "https://www.google.com/maps/dir/?api=1" +
+        "&origin=" + encodeURIComponent(origin) +
+        "&destination=" + encodeURIComponent(destination) +
+        "&travelmode=driving";
+
+    currentGoogleMapsUrl = url;
+    const button = document.getElementById("googleMapsButton");
+    button.disabled = false;
+    button.onclick = () => {
+        if (currentGoogleMapsUrl) {
+            window.open(currentGoogleMapsUrl, "_blank", "noopener");
+        }
+    };
+}
+
+function disableGoogleMapsButton() {
+    currentGoogleMapsUrl = "";
+    const button = document.getElementById("googleMapsButton");
+    button.disabled = true;
+    button.onclick = null;
+}
+
+function showEmptyDetails(message = "Select a nearby necessity to view its category tags and route details.") {
+    document.getElementById("placeDetails").innerHTML = `
+        <div class="details-empty">
+            <span class="details-icon">✦</span>
+            <div>
+                <h2>Place information</h2>
+                <p>${message}</p>
+            </div>
+        </div>`;
+}
+
+function getCategoryIcon(category) {
+    const icons = {
+        "Hospital": "✚",
+        "Pharmacy": "＋",
+        "Medical Laboratory": "✚",
+        "Grocery Store": "▤",
+        "Shopping Mall": "▣",
+        "Convenience Store": "▣",
+        "Police Station": "★",
+        "Fire Station": "✚",
+        "Church": "⌂",
+        "Public Space": "◇",
+        "Public Facility": "▤",
+        "Restaurant Area": "♨"
+    };
+
+    return icons[category] || "•";
+}
+
+function renderNecessities(containerId, countId, mainLocation, necessities) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = "";
+    document.getElementById(countId).textContent =
+        necessities.length + (necessities.length === 1 ? " place" : " places");
+
+    necessities.forEach(place => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "place-card";
+
+        card.innerHTML = `
+            <span class="place-icon">${getCategoryIcon(place.category)}</span>
+            <span class="place-copy">
+                <strong></strong>
+                <small></small>
+            </span>
+            <span class="place-arrow">↗</span>`;
+
+        card.querySelector("strong").textContent = place.name;
+        card.querySelector("small").textContent = place.category;
+
+        card.addEventListener("click", () => {
+            selectNecessity(mainLocation, place, necessities, card);
+        });
+
+        container.appendChild(card);
+    });
+}
+
+async function selectNecessity(mainLocation, place, necessities, selectedCard) {
+    document.querySelectorAll(".place-card").forEach(card => {
+        card.classList.remove("selected");
+    });
+    selectedCard.classList.add("selected");
+
+    document.getElementById("mapTitle").textContent = place.name;
+    document.getElementById("mapDescription").textContent =
+        "Route from " + mainLocation.name + " to " + place.name + ".";
+
+    showLocationMarkers(mainLocation, necessities, place);
+    clearRouteLine();
+
+    /* Show a loading message while the route is being requested. */
+    document.getElementById("placeDetails").innerHTML = `
+        <div class="details-empty">
+            <span class="details-icon">⌁</span>
+            <div>
+                <h2></h2>
+                <p>Loading route information...</p>
+            </div>
+        </div>`;
+    document.querySelector("#placeDetails h2").textContent = place.name;
+
+    const route = await drawRoadRoute(mainLocation.coordinates, place.coordinates);
+
+    const distanceText = route
+        ? (route.distance / 1000).toFixed(2) + " km"
+        : "Route preview unavailable";
+
+    const durationText = route
+        ? Math.round(route.duration / 60) + " min (estimated driving time)"
+        : "Use Google Maps for directions";
+
+    document.getElementById("placeDetails").innerHTML = `
+        <div class="details-top">
+            <div>
+                <p class="eyebrow">SELECTED NECESSITY</p>
+                <h2 id="detailName"></h2>
+                <p class="detail-category"></p>
+            </div>
+            <span class="details-icon">${getCategoryIcon(place.category)}</span>
+        </div>
+        <div class="tag-list" id="detailTags"></div>
+        <div class="route-summary">
+            <div>
+                <span class="mini-label">ROUTE DISTANCE</span>
+                <strong>${distanceText}</strong>
+            </div>
+            <div>
+                <span class="mini-label">ESTIMATED TIME</span>
+                <strong>${durationText}</strong>
+            </div>
+        </div>
+        <p class="data-note">
+            Map pins are approximate. Route distance and time are estimates and may change
+            because of traffic, road closures, and event arrangements.
+        </p>`;
+
+    document.getElementById("detailName").textContent = place.name;
+    document.querySelector("#placeDetails .detail-category").textContent = place.category;
+
+    const tagsContainer = document.getElementById("detailTags");
+    place.tags.forEach(tag => {
+        const tagElement = document.createElement("span");
+        tagElement.className = "tag";
+        tagElement.textContent = tag;
+        tagsContainer.appendChild(tagElement);
+    });
+
+    setGoogleMapsRoute(mainLocation.name, place.name);
+}
+
+/* =========================================================
+   PAGE 1: ACCOMMODATIONS
+========================================================= */
+
+function showAccommodation(key) {
+    const accommodation = accommodations[key];
+    if (!accommodation) return;
+
+    currentMode = "accommodation";
+    currentMainLocation = accommodation;
+    currentNecessities = accommodation.necessities;
+
+    document.getElementById("accommodationName").textContent = accommodation.name;
+    document.getElementById("accommodationDescription").textContent =
+        accommodation.description;
+    document.getElementById("accommodationRate").textContent = accommodation.rate;
+
+    document.getElementById("mapTitle").textContent = accommodation.name;
+    document.getElementById("mapDescription").textContent =
+        "Nearby necessities around this accommodation.";
+
+    clearRouteLine();
+    showLocationMarkers(accommodation, accommodation.necessities);
+    renderNecessities(
+        "accommodationPlaces",
+        "accommodationCount",
+        accommodation,
+        accommodation.necessities
+    );
+
+    showEmptyDetails();
+    disableGoogleMapsButton();
+}
+
+document.getElementById("accommodationSelect").addEventListener("change", event => {
+    showAccommodation(event.target.value);
+});
+
+/* =========================================================
+   PAGE 2: SINULOG FESTIVAL
+========================================================= */
+
+function showFixedDestination() {
+    currentMode = "destination";
+    currentMainLocation = fixedDestination;
+    currentNecessities = fixedDestination.necessities;
+
+    document.getElementById("mapTitle").textContent = fixedDestination.name;
+    document.getElementById("mapDescription").textContent =
+        "Nearby necessities around the Sinulog Festival destination.";
+
+    clearRouteLine();
+    showLocationMarkers(fixedDestination, fixedDestination.necessities);
+    renderNecessities(
+        "destinationPlaces",
+        "destinationCount",
+        fixedDestination,
+        fixedDestination.necessities
+    );
+
+    showEmptyDetails();
+    disableGoogleMapsButton();
+}
+
+/* =========================================================
+   PAGE SWITCHING
+========================================================= */
+
+document.querySelectorAll(".switch-button").forEach(button => {
+    button.addEventListener("click", () => {
+        document.querySelectorAll(".switch-button").forEach(item => {
+            item.classList.remove("active");
+        });
+
+        document.querySelectorAll(".page-section").forEach(section => {
+            section.classList.remove("active");
+        });
+
+        button.classList.add("active");
+        document.getElementById(button.dataset.page).classList.add("active");
+
+        if (button.dataset.page === "accommodationsPage") {
+            const selectedKey = document.getElementById("accommodationSelect").value;
+
+            if (selectedKey) {
+                showAccommodation(selectedKey);
+            } else {
+                currentMode = "accommodation";
+                currentMainLocation = null;
+                currentNecessities = [];
+                clearMarkers();
+                clearRouteLine();
+                document.getElementById("mapTitle").textContent = "Route map";
+                document.getElementById("mapDescription").textContent =
+                    "Choose an accommodation to display its nearby necessities.";
+                showEmptyDetails("Choose an accommodation first.");
+                disableGoogleMapsButton();
+            }
+        } else {
+            showFixedDestination();
+        }
+
+        setTimeout(() => map.resize(), 120);
+    });
+});
+
+/* =========================================================
+   INITIAL MAP LOAD
+========================================================= */
+
+map.on("load", () => {
+    showFixedDestination();
+    /* Start on the accommodation page with the placeholder selected.
+       The map will show the Sinulog area until an accommodation is chosen. */
+    currentMode = "accommodation";
+    currentMainLocation = null;
+    currentNecessities = [];
+    clearMarkers();
+    clearRouteLine();
+
+    document.getElementById("mapTitle").textContent = "Route map";
+    document.getElementById("mapDescription").textContent =
+        "Choose an accommodation or switch to Sinulog Festival to begin.";
+
+    showEmptyDetails("Choose an accommodation or select the Festival / Place / Food tab.");
+    disableGoogleMapsButton();
+});
+
+map.on("error", event => {
+    console.warn("Map loading notice:", event.error);
+});
+</script>
+
+</body>
+</html>

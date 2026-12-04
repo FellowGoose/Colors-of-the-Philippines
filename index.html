@@ -1,0 +1,1711 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Colors of the Philippines</title>
+
+<link rel="stylesheet" href="homestyle.css">
+<link rel="stylesheet" href="darkmode.css">
+<script src="darkmode.js" defer></script>
+
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+
+<header class="topbar">
+
+    <form class="search-container" id="searchForm">
+
+        <input
+            type="search"
+            id="siteSearchInput"
+            placeholder="Search for festival, place, or location"
+            aria-label="Search festivals and places"
+        >
+
+        <button type="submit" class="site-search-submit" aria-label="Search">Search</button>
+
+        <button
+            type="button"
+            class="advanced-btn"
+            id="advancedBtn"
+        >
+            Advanced Search
+        </button>
+
+    </form>
+	
+	<div class="update-wrapper">
+	
+		<button
+				type="button"
+				class="update-btn"
+				id="update-btn"
+				onclick="toggleDropdown()"
+			>
+				‼
+		</button>
+		
+			<div class="update-dropdown" id="updateDropdown">
+				<h5> Version 1.0 </h5>
+				<p> Website's official ALPHA release! Refer to GUIDE section for more updates and for help on navigation </p>
+			</div>
+			
+	</div>
+
+</header>
+
+
+<!-- ADVANCED SEARCH POPUP -->
+
+<div class="modal-backdrop" id="advancedBackdrop">
+
+    <div class="advanced-panel">
+
+        <div class="advanced-panel-heading">
+            <div>
+                <p class="advanced-eyebrow">DISCOVER THE PHILIPPINES</p>
+                <h2>Advanced Search</h2>
+                <p>Choose a category, then select a tag to find related entries.</p>
+            </div>
+            <button type="button" class="advanced-x" id="closeAdvanced" aria-label="Close advanced search">×</button>
+        </div>
+
+        <section class="advanced-tag-section">
+            <h3>Festivals</h3>
+            <p>Find celebrations by their theme or tradition.</p>
+            <div class="advanced-tag-list" id="festivalAdvancedTags">
+                <button type="button" class="advanced-tag" data-category="festivals" data-tag="religious">Religious</button>
+                <button type="button" class="advanced-tag" data-category="festivals" data-tag="dance">Dance</button>
+                <button type="button" class="advanced-tag" data-category="festivals" data-tag="floral">Floral</button>
+                <button type="button" class="advanced-tag" data-category="festivals" data-tag="harvest">Harvest</button>
+                <button type="button" class="advanced-tag" data-category="festivals" data-tag="historical">Historical</button>
+                <button type="button" class="advanced-tag" data-category="festivals" data-tag="arts">Arts</button>
+                <button type="button" class="advanced-tag" data-category="festivals" data-tag="cultural">Cultural</button>
+            </div>
+        </section>
+
+        <section class="advanced-tag-section">
+            <h3>Places</h3>
+            <p>Discover destinations by their features.</p>
+            <div class="advanced-tag-list" id="placeAdvancedTags">
+                <button type="button" class="advanced-tag" data-category="places" data-tag="agriculture">Agriculture</button>
+                <button type="button" class="advanced-tag" data-category="places" data-tag="religious">Religious</button>
+                <button type="button" class="advanced-tag" data-category="places" data-tag="historical">Historical</button>
+                <button type="button" class="advanced-tag" data-category="places" data-tag="mountains">Mountains</button>
+                <button type="button" class="advanced-tag" data-category="places" data-tag="beaches">Beaches</button>
+                <button type="button" class="advanced-tag" data-category="places" data-tag="water">Water</button>
+                <button type="button" class="advanced-tag" data-category="places" data-tag="culture">Culture</button>
+            </div>
+        </section>
+
+        <p class="advanced-search-status" id="advancedSearchStatus" aria-live="polite">Select a tag to view matching entries.</p>
+        <button type="button" class="advanced-reset" id="resetAdvancedSearch">Clear selected tag</button>
+        <button type="button" class="close-modal" id="closeAdvancedBottom">Close</button>
+
+    </div>
+
+</div>
+
+
+<!-- EXPLORE OVERLAY -->
+<div class="explore-overlay" id="exploreOverlay"></div>
+
+<button class="close-explore" id="closeExplore">×</button>
+
+
+<!-- PAGE CONTAINER -->
+<main class="page-container">
+
+    <!-- HOME PAGE -->
+    <section class="page active" id="homePage">
+
+        <!-- SUN -->
+        <section class="sun-stage">
+
+            <button class="sun-launch" id="sunLaunch">
+
+                  <svg viewBox="0 0 600 600"
+             xmlns="http://www.w3.org/2000/svg">
+
+            <defs>
+
+                <radialGradient id="sunGradient"
+                                cx="50%" cy="40%" r="60%">
+
+                    <stop offset="0%" stop-color="#fff59b"/>
+                    <stop offset="65%" stop-color="#ffdc39"/>
+                    <stop offset="100%" stop-color="#ffb923"/>
+
+                </radialGradient>
+
+            </defs>
+
+            <!-- MAIN SUN RAYS -->
+
+            <g class="sun-ray gold-ray">
+
+                <polygon points="300,35 340,205 260,205"/>
+
+                <polygon points="490,110 365,245 335,205"/>
+
+                <polygon points="565,300 395,340 395,260"/>
+
+                <polygon points="110,110 265,205 235,245"/>
+
+                <polygon points="35,300 205,260 205,340"/>
+
+            </g>
+
+           <!-- COLORED CATEGORY RAYS -->
+
+			<g class="sun-ray">
+
+				<!-- FOODS -->
+				<polygon
+					class="red-ray explore-ray"
+                    data-category="foods"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Explore Filipino food"
+					points="75,555 200,350 270,390"
+				/>
+
+				<!-- FESTIVALS -->
+				<polygon
+					class="blue-ray explore-ray"
+                    data-category="festivals"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Explore Filipino festivals"
+					points="250,385 350,385 300,590"
+				/>
+
+				<!-- PLACES -->
+				<polygon
+					class="violet-ray explore-ray"
+                    data-category="places"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Explore places in the Philippines"
+					points="525,555 405,350 330,390"
+				/>
+
+			</g>
+
+            <!-- SUN CENTER -->
+
+            <circle
+                class="sun-circle"
+                cx="300"
+                cy="300"
+                r="112"
+            />
+
+            <!-- EXPLORE TEXT -->
+
+			<text
+				class="explore-text"
+				x="300"
+				y="340"
+				text-anchor="middle"
+			>
+				Explore
+			</text>
+            <!-- CATEGORY LABELS -->
+
+			<g class="ray-labels">
+
+				<!-- FOODS -->
+				<text
+					x="215"
+					y="470"
+					text-anchor="middle"
+					transform="rotate(-50 152 463)"
+					textLength="75"
+					lengthAdjust="spacingAndGlyphs"
+				>
+					Foods
+				</text>
+
+				<!-- FESTIVALS -->
+				<text
+					x="297"
+					y="479"
+					text-anchor="middle"
+					transform="rotate(-90 300 470)"
+					textLength="110"
+					lengthAdjust="spacingAndGlyphs"
+				>
+					Festivals
+				</text>
+				<!-- PLACES -->
+				<text
+					x="400"
+					y="470"
+					text-anchor="middle"
+					transform="rotate(50 448 463)"
+					textLength="75"
+					lengthAdjust="spacingAndGlyphs"
+				>
+					Places
+				</text>
+
+			</g>
+
+        </svg>
+
+
+            </button>
+
+        </section>
+
+        <div class="main-content">
+
+            <div class="welcome">
+
+                <h1>Colors of the Philippines</h1>
+
+                <p>
+                    Your guide to traversing the beauty of the Philippines.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- GUIDE PAGE -->
+    <section class="page" id="guidePage">
+
+        <div class="guide-container">
+
+            <h1 class="page-title">Website Guide</h1>
+
+            <p class="guide-intro">
+                Everything you need to know about using
+                Colors of the Philippines.
+            </p>
+
+
+            <!-- UPDATE LOG -->
+
+            <section class="guide-section">
+
+                <h2>Website Updates</h2>
+
+                <div class="update-log">
+
+                    <article class="update-entry">
+
+                        <span class="update-version">Version 1.0 ALPHA</span>
+
+                        <span class="update-date">December 5, 2026</span>
+
+                        <p>
+                            Official ALPHA release of Colors of the Philippines!
+                        </p>
+
+                        <ul>
+                            <li>Home page interface and search features.</li>
+                            <li>Up to 10 or more festivals and places available.</li>
+                            <li>Dark mode availability.</li>
+                            <li>Check guide below for more information.</li>
+                        </ul>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- NAVIGATION GUIDE -->
+
+            <section class="guide-section">
+
+                <h2>How to Use the Website</h2>
+
+                <details class="guide-dropdown">
+
+                    <summary>Navigation Guide</summary>
+
+                    <div class="guide-answer">
+
+                        <div class="guide-instruction">
+
+                            <h3>1. Home</h3>
+
+                            <p>
+                                The Home button takes you back to the
+                                website's main landing page.
+                            </p>
+
+                        </div>
+
+
+                        <div class="guide-instruction">
+
+                            <h3>2. Explore</h3>
+
+                            <p>
+                                Click Explore to open the interactive
+                                Philippine sun. Select a category to
+                                discover foods, festivals, and places.
+                            </p>
+
+                        </div>
+
+
+                        <div class="guide-instruction">
+
+                            <h3>3. Guide</h3>
+
+                            <p>
+                                Visit this page to view website updates,
+                                navigation instructions, and frequently
+                                asked questions.
+                            </p>
+
+                        </div>
+
+
+                        <div class="guide-instruction">
+
+                            <h3>4. Contact</h3>
+
+                            <p>
+                                Send feedback about the website.
+                            </p>
+
+                        </div>
+
+
+                        <div class="guide-instruction">
+
+                            <h3>5. Options </h3>
+                            <p>
+                                Access additional website settings
+                                and customization features.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </details>
+
+            </section>
+
+
+            <!-- FREQUENTLY ASKED QUESTIONS -->
+
+            <section class="guide-section">
+
+                <h2>Frequently Asked Questions</h2>
+
+
+                <details class="guide-dropdown">
+
+                    <summary>What is Colors of the Philippines?</summary>
+
+                    <div class="guide-answer">
+                        <p>
+                            Colors of the Philippines is a website
+                            dedicated to showcasing the beauty,
+                            culture, destinations, food, and festivals
+                            of the Philippines.
+                        </p>
+                    </div>
+
+                </details>
+
+
+                <details class="guide-dropdown">
+
+                    <summary>How do I explore different categories?</summary>
+
+                    <div class="guide-answer">
+                        <p>
+                            Click the Explore button or the interactive
+                            sun on the Home page. You can use the
+                            different colored rays to access categories
+                            such as Foods, Festivals, and Places.
+                        </p>
+                    </div>
+
+                </details>
+
+
+                <details class="guide-dropdown">
+
+                    <summary>How does the search feature work?</summary>
+
+                    <div class="guide-answer">
+                        <p>
+                            Use the search bar to look for specific
+                            events, foods, or locations. Advanced
+                            Search will provide additional filtering
+                            options when available.
+                        </p>
+                    </div>
+
+                </details>
+
+
+                <details class="guide-dropdown">
+
+                    <summary>Can I use the website to find locations?</summary>
+
+                    <div class="guide-answer">
+                        <p>
+                            Yes! The website is designed to help
+                            visitors discover destinations and
+                            navigate to locations through map links.
+                        </p>
+                    </div>
+
+                </details>
+
+
+                <details class="guide-dropdown">
+
+                    <summary>Is the website still being updated?</summary>
+
+                    <div class="guide-answer">
+                        <p>
+                            Yes! Check the Website Updates section
+                            above to see the latest additions,
+                            improvements, and changes.
+                        </p>
+                    </div>
+
+                </details>
+
+
+            </section>
+
+        </div>
+
+    </section>
+
+
+    
+	<!-- CONTACT PAGE -->
+
+	<section class="page" id="contactPage">
+
+		<div class="contact-container">
+
+			<h1 class="page-title">Contact & Feedback</h1>
+
+			<p class="contact-intro">
+				We'd love to hear from you! Get in touch or
+				share your experience with our website.
+			</p>
+
+
+			<!-- EMAIL SECTION -->
+
+			<section class="contact-section">
+
+				<h2>Get in Touch</h2>
+
+				<div class="email-card">
+
+					<div class="email-icon">✉</div>
+
+					<div class="email-information">
+
+						<h3>Email Us</h3>
+
+						<p>Have questions or inquiries?</p>
+
+						<a href="mailto:culturalwebsiteGroup2@gmail.com">
+							culturalwebsiteGroup2@gmail.com
+						</a>
+
+					</div>
+
+				</div>
+
+			</section>
+
+
+			<!-- WEBSITE RATING -->
+
+			<section class="contact-section">
+
+				<h2>Website Rating</h2>
+
+				<button
+					type="button"
+					class="rating-launch"
+					id="ratingLaunch"
+					aria-haspopup="dialog"
+					aria-controls="ratingBackdrop"
+				>
+
+					<span>
+						<strong>Rate Our Website</strong>
+
+						<small>
+							Click here to evaluate your experience
+						</small>
+					</span>
+
+					<span class="rating-arrow">＋</span>
+
+				</button>
+
+			</section>
+
+
+			<!-- FEEDBACK AREA -->
+
+			<section class="contact-section">
+
+				<h2>Share Your Feedback</h2>
+
+				<div class="feedback-card">
+
+					<p>
+						Have suggestions, questions, or concerns?
+						Let us know what you think!
+					</p>
+
+					<form id="feedbackForm">
+
+						<label for="feedbackName">
+							Name (optional)
+						</label>
+
+						<input
+							type="text"
+							id="feedbackName"
+							placeholder="Enter your name"
+						>
+
+						<label for="feedbackMessage">
+							Your Feedback
+						</label>
+
+						<textarea
+							id="feedbackMessage"
+							placeholder="Write your comments or suggestions here..."
+							rows="6"
+							required
+						></textarea>
+
+						<button
+							type="submit"
+							class="feedback-submit"
+						>
+							Submit Feedback
+						</button>
+
+					</form>
+
+				</div>
+
+			</section>
+
+		</div>
+
+
+		<!-- RATING POPUP -->
+
+		<div
+			class="rating-backdrop"
+			id="ratingBackdrop"
+			role="dialog"
+			aria-modal="true"
+			aria-labelledby="ratingTitle"
+		>
+
+			<div class="rating-panel">
+
+				<button
+					type="button"
+					class="rating-close"
+					id="ratingClose"
+					aria-label="Close rating form"
+				>
+					×
+				</button>
+
+				<h2 id="ratingTitle">Rate Our Website</h2>
+
+				<p class="rating-description">
+					Your opinion helps us improve
+					Colors of the Philippines!
+				</p>
+
+
+				<form id="ratingForm">
+
+
+					<!-- QUESTION 1 -->
+
+					<div class="rating-question">
+
+						<h3>
+							1. How would you rate the website's design?
+						</h3>
+
+						<div class="star-rating">
+
+							<input type="radio" id="design5"
+								name="design" value="5" required>
+							<label for="design5" title="5 stars">★</label>
+
+							<input type="radio" id="design4"
+								name="design" value="4">
+							<label for="design4" title="4 stars">★</label>
+
+							<input type="radio" id="design3"
+								name="design" value="3">
+							<label for="design3" title="3 stars">★</label>
+
+							<input type="radio" id="design2"
+								name="design" value="2">
+							<label for="design2" title="2 stars">★</label>
+
+							<input type="radio" id="design1"
+								name="design" value="1">
+							<label for="design1" title="1 star">★</label>
+
+						</div>
+
+					</div>
+
+
+					<!-- QUESTION 2 -->
+
+					<div class="rating-question">
+
+						<h3>
+							2. How easy is the website to navigate?
+						</h3>
+
+						<div class="star-rating">
+
+							<input type="radio" id="navigation5"
+								name="navigation" value="5" required>
+							<label for="navigation5">★</label>
+
+							<input type="radio" id="navigation4"
+								name="navigation" value="4">
+							<label for="navigation4">★</label>
+
+							<input type="radio" id="navigation3"
+								name="navigation" value="3">
+							<label for="navigation3">★</label>
+
+							<input type="radio" id="navigation2"
+								name="navigation" value="2">
+							<label for="navigation2">★</label>
+
+							<input type="radio" id="navigation1"
+								name="navigation" value="1">
+							<label for="navigation1">★</label>
+
+						</div>
+
+					</div>
+
+
+					<!-- QUESTION 3 -->
+
+					<div class="rating-question">
+
+						<h3>
+							3. How useful is the website's information?
+						</h3>
+
+						<div class="star-rating">
+
+							<input type="radio" id="information5"
+								name="information" value="5" required>
+							<label for="information5">★</label>
+
+							<input type="radio" id="information4"
+								name="information" value="4">
+							<label for="information4">★</label>
+
+							<input type="radio" id="information3"
+								name="information" value="3">
+							<label for="information3">★</label>
+
+							<input type="radio" id="information2"
+								name="information" value="2">
+							<label for="information2">★</label>
+
+							<input type="radio" id="information1"
+								name="information" value="1">
+							<label for="information1">★</label>
+
+						</div>
+
+					</div>
+
+
+					<!-- QUESTION 4 -->
+
+					<div class="rating-question">
+
+						<h3>
+							4. How would you rate your overall experience?
+						</h3>
+
+						<div class="star-rating">
+
+							<input type="radio" id="experience5"
+								name="experience" value="5" required>
+							<label for="experience5">★</label>
+
+							<input type="radio" id="experience4"
+								name="experience" value="4">
+							<label for="experience4">★</label>
+
+							<input type="radio" id="experience3"
+								name="experience" value="3">
+							<label for="experience3">★</label>
+
+							<input type="radio" id="experience2"
+								name="experience" value="2">
+							<label for="experience2">★</label>
+
+							<input type="radio" id="experience1"
+								name="experience" value="1">
+							<label for="experience1">★</label>
+
+						</div>
+
+					</div>
+
+
+					<button
+						type="submit"
+						class="rating-submit"
+					>
+						Submit Rating
+					</button>
+
+				</form>
+
+			</div>
+
+		</div>
+
+	</section>
+
+
+
+    
+<!-- OPTIONS PAGE -->
+
+<section class="page" id="optionsPage">
+
+    <div class="options-container">
+
+        <h1 class="page-title">Settings</h1>
+
+        <p class="options-intro">
+            Customize your Colors of the Philippines experience.
+        </p>
+
+
+        <!-- APPEARANCE SETTINGS -->
+
+        <div class="options-section">
+
+            <h2>Appearance</h2>
+
+            <div class="option-card">
+
+                <div class="option-information">
+
+                    <div class="option-icon">☾</div>
+
+                    <div>
+                        <h3>Dark Mode</h3>
+
+                        <p>
+                            Switch between light and dark appearance.
+                        </p>
+                    </div>
+
+                </div>
+
+                <label class="switch">
+
+                    <input
+                        type="checkbox"
+                        id="darkModeToggle"
+                    >
+
+                    <span class="switch-slider"></span>
+
+                </label>
+
+            </div>
+
+        </div>
+
+
+        <!-- LANGUAGE SETTINGS -->
+
+        <div class="options-section">
+
+            <h2>Language</h2>
+
+            <div class="option-card language-card">
+
+                <div class="option-information">
+
+                    <div class="option-icon">文</div>
+
+                    <div>
+                        <h3>Website Language</h3>
+
+                        <p>
+                            Select your preferred language.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="language-selection">
+
+                    <select id="languageSelect" disabled>
+
+                        <option value="en" selected>
+                            English
+                        </option>
+
+                    </select>
+
+                    <span class="development-label">
+                        In Development
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+
+    <!-- EXPLORE: FESTIVALS -->
+    <section class="page explore-category-page" id="festivalsPage">
+        <div class="explore-content">
+            <header class="explore-page-heading">
+                <p class="explore-eyebrow">CELEBRATIONS OF THE ARCHIPELAGO</p>
+                <h1 class="page-title">Philippine Festivals</h1>
+                <p>Discover the colorful celebrations held across the Philippines throughout the year.</p>
+            </header>
+
+            <div class="explore-filter-group">
+                <h2>Browse by Month</h2>
+                <div class="explore-filter-bars" id="festivalMonthFilters">
+                    <button class="explore-filter active" data-filter="all">All Months</button>
+                    <button class="explore-filter" data-filter="January">January</button>
+                    <button class="explore-filter" data-filter="February">February</button>
+                    <button class="explore-filter" data-filter="March">March</button>
+                    <button class="explore-filter" data-filter="April">April</button>
+                    <button class="explore-filter" data-filter="May">May</button>
+                    <button class="explore-filter" data-filter="June">June</button>
+                    <button class="explore-filter" data-filter="July">July</button>
+                    <button class="explore-filter" data-filter="August">August</button>
+                    <button class="explore-filter" data-filter="September">September</button>
+                    <button class="explore-filter" data-filter="October">October</button>
+                    <button class="explore-filter" data-filter="November">November</button>
+                    <button class="explore-filter" data-filter="December">December</button>
+                </div>
+            </div>
+
+            <p class="explore-results-count" id="festivalResultsCount" aria-live="polite">Showing all festivals.</p>
+            <div class="explore-card-grid" id="festivalGrid">
+                <article class="explore-card" data-month="January" data-tags="religious dance">
+					<a href="sinulogmain.html">
+                    <img src="Images/sinulogfront.jpeg">
+                    <div class="explore-card-caption"><h3>Sinulog Festival</h3><p>Cebu City · January</p></div>
+					</a>
+                </article>
+                <article class="explore-card" data-month="February" data-tags="floral historical dance">
+					<a href="panagbengamain.html">
+                    <img src="Images/panagbengafront.jpeg">
+                    <div class="explore-card-caption"><h3>Panagbenga Festival</h3><p>Baguio City · February</p></div>
+					</a>
+                </article>
+                <article class="explore-card" data-month="May" data-tags="religious harvest arts">
+					<a href="pahiyasmain.html">
+                    <img src="Images/pahiyasfront.jpeg">
+                    <div class="explore-card-caption"><h3>Pahiyas Festival</h3><p>Quezon City · May</p></div>
+					</a>
+                </article>
+                <article class="explore-card" data-month="October" data-tags="dance arts historical">
+					<a href="masskaramain.html">
+                    <img src="Images/masskarafront.jpeg">
+                    <div class="explore-card-caption"><h3>Masskara Festival</h3><p>Bacolod City · October</p></div>
+					</a>
+                </article>
+                <article class="explore-card" data-month="March April" data-tags="religious arts">
+					<a href="morionesmain.html">
+                    <img src="Images/morionesfront.jpeg">
+                    <div class="explore-card-caption"><h3>Moriones Lenten Rites</h3><p>Marinduque · March-April</p></div>
+					</a>
+                </article>
+                <article class="explore-card" data-month="August" data-tags="harvest cultural dance floral arts">
+					<a href="kadayawanmain.html">
+                    <img src="Images/kadayawanfront.jpeg">
+                    <div class="explore-card-caption"><h3>Kadayawan</h3><p>Davao City · August</p></div>
+					</a>
+                </article>
+				<article class="explore-card" data-month="May" data-tags="religious cultural floral">
+					<a href="floresmain.html">
+                    <img src="Images/floresdemayofront.jpeg">
+                    <div class="explore-card-caption"><h3>Flores De Mayo</h3><p>Nationwide · May</p></div>
+					</a>
+                </article>
+				<article class="explore-card" data-month="January" data-tags="religious historical">
+					<a href="nazarenemain.html">
+                    <img src="Images/blacknazarenefront.jpeg">
+                    <div class="explore-card-caption"><h3>Feast of the Black Nazarene</h3><p>Manila City · January</p></div>
+					</a>
+                </article>
+				<article class="explore-card" data-month="January" data-tags="religious cultural historical dance">
+					<a href="ati-atihanmain.html">
+                    <img src="Images/ati-atihanfront.jpeg">
+                    <div class="explore-card-caption"><h3>Ati-Atihan Festival</h3><p>Kalibo, Aklan · January</p></div>
+					</a>
+                </article>
+            </div>
+            <p class="explore-content-note">Festival dates can vary by year. Confirm schedules with the local organizers before visiting.</p>
+        </div>
+    </section>
+
+    <!-- EXPLORE: FOOD -->
+    <section class="page explore-category-page food-development-page" id="foodsPage">
+        <div class="food-development-overlay">
+            <div class="food-development-message">
+                <span class="development-sun">☀</span>
+                <p>COLORS OF THE PHILIPPINES</p>
+                <h1>IN DEVELOPMENT</h1>
+                <span>Our Filipino food collection is being prepared.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPLORE: PLACES -->
+    <section class="page explore-category-page" id="placesPage">
+        <div class="explore-content">
+            <header class="explore-page-heading">
+                <p class="explore-eyebrow">EXPLORE THE ISLANDS</p>
+                <h1 class="page-title">Places in the Philippines</h1>
+                <p>Find destinations from the mountains of Luzon to the islands of Visayas and Mindanao.</p>
+            </header>
+
+            <div class="explore-filter-group">
+                <h2>Browse by Island Group</h2>
+                <div class="explore-filter-bars" id="placeIslandFilters">
+                    <button class="explore-filter active" data-filter="all">All Places</button>
+                    <button class="explore-filter" data-filter="Luzon">Luzon</button>
+                    <button class="explore-filter" data-filter="Visayas">Visayas</button>
+                    <button class="explore-filter" data-filter="Mindanao">Mindanao</button>
+                </div>
+            </div>
+
+            <p class="explore-results-count" id="placesResultsCount" aria-live="polite">Showing all places.</p>
+            <div class="explore-card-grid" id="placesGrid">
+                <article class="explore-card" data-island="Luzon" data-tags="religious historical">
+					<a href="agustinmain.html">
+                    <img src="Images/sanagustinfront.jpeg">
+                    <div class="explore-card-caption"><h3>San Agustin Church</h3><p>Manila · Luzon</p></div>
+					</a>
+                </article>
+                <article class="explore-card" data-island="Luzon" data-tags="historical">
+					<a href="rizalmain.html">
+                    <img src="Images/rizalparkfront.jpeg">
+                    <div class="explore-card-caption"><h3>Rizal Park</h3><p>Manila · Luzon</p></div>
+					</a>
+                </article>
+				<article class="explore-card" data-island="Luzon" data-tags="historical">
+					<a href="intramurosmain.html">
+                    <img src="Images/intramurosfront.jpeg">
+                    <div class="explore-card-caption"><h3>Intramuros</h3><p>Manila · Luzon</p></div>
+					</a>
+                </article>
+                <article class="explore-card" data-island="Luzon" data-tags="water">
+					<a href="puertomain.html">
+                    <img src="Images/puertoprincesafront.jpeg">
+                    <div class="explore-card-caption"><h3>Puerto Princesa Underground River</h3><p>Palawan · Luzon</p></div>
+					</a>
+                </article>
+                <article class="explore-card" data-island="Luzon" data-tags="religious">
+					<a href="paoaymain.html">
+                    <img src="Images/paoaychurchfront.jpeg">
+                    <div class="explore-card-caption"><h3>Paoay Church</h3><p>Ilocos Norte · Luzon</p></div>
+					</a>
+                </article>
+                <article class="explore-card" data-island="Visayas" data-tags="religious historical">
+					<a href="magellanmain.html">
+                    <img src="Images/magellanfront.jpeg">
+                    <div class="explore-card-caption"><h3>Magellan's Cross</h3><p>Cebu City · Visayas</p></div>
+					</a>
+                </article>
+				<article class="explore-card" data-island="Luzon" data-tags="historical">
+					<a href="callaomain.html">
+                    <img src="Images/callaofront.jpeg">
+                    <div class="explore-card-caption"><h3>Callao Cave Chapel</h3><p>Tuguegarao City · Luzon</p></div>
+					</a>
+                </article>
+				<article class="explore-card" data-island="Luzon" data-tags="agricultural">
+					<a href="banauemain.html">
+                    <img src="Images/banauefront.jpeg">
+                    <div class="explore-card-caption"><h3>Banaue Rice Terrace</h3><p>Ifugao · Luzon</p></div>
+					</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- CURVED EXPLORE CATEGORY SWITCHER -->
+    <aside class="explore-side-switcher" aria-label="Explore categories">
+        <button type="button" data-category="festivals" aria-label="Festivals" title="Festivals"><span>✦</span></button>
+        <button type="button" data-category="foods" aria-label="Foods" title="Foods"><span>◆</span></button>
+        <button type="button" data-category="places" aria-label="Places" title="Places"><span>⌖</span></button>
+    </aside>
+
+</main>
+
+<!-- BOTTOM NAVIGATION -->
+
+<nav class="bottom-bar" aria-label="Main navigation">
+
+    <button class="nav-option active" data-nav="home">
+        <span class="nav-icon">⌂</span>
+        Home
+    </button>
+
+    <button class="nav-option" data-nav="explore">
+        <span class="nav-icon">☀</span>
+        Explore
+    </button>
+
+    <button class="nav-option" data-nav="guide">
+        <span class="nav-icon">▤</span>
+        Guide
+    </button>
+
+    <button class="nav-option" data-nav="contact">
+        <span class="nav-icon">✉</span>
+        Contact
+    </button>
+
+    <button class="nav-option" data-nav="options">
+        <span class="nav-icon">⚙</span>
+        Options
+    </button>
+
+</nav>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// ADVANCED SEARCH
+
+const advancedBtn = document.getElementById("advancedBtn");
+
+const advancedBackdrop =
+    document.getElementById("advancedBackdrop");
+
+const closeAdvanced =
+    document.getElementById("closeAdvanced");
+
+advancedBtn.addEventListener("click", () => {
+    advancedBackdrop.classList.add("show");
+});
+
+function closeAdvancedSearch() {
+    advancedBackdrop.classList.remove("show");
+}
+
+closeAdvanced.addEventListener("click", closeAdvancedSearch);
+
+advancedBackdrop.addEventListener("click", (event) => {
+
+    if (event.target === advancedBackdrop) {
+        advancedBackdrop.classList.remove("show");
+    }
+
+});
+
+// UPDATE DROPDOWN 
+
+function toggleDropdown() {
+
+    const menu = document.getElementById("updateDropdown");
+
+    menu.classList.toggle("show");
+
+}
+
+
+// EXPLORE SUN ANIMATION
+
+const sunLaunch = document.getElementById("sunLaunch");
+
+const closeExplore = document.getElementById("closeExplore");
+
+function setExplore(open) {
+
+    document.body.classList.toggle("explore-open", open);
+
+    sunLaunch.setAttribute("aria-expanded", String(open));
+
+}
+
+sunLaunch.addEventListener("click", () => {
+
+    const isOpen =
+        document.body.classList.contains("explore-open");
+
+    setExplore(!isOpen);
+
+});
+
+closeExplore.addEventListener("click", () => {
+    setExplore(false);
+});
+
+
+
+// PAGE SWITCHING + EXPLORE CATEGORIES 
+
+const navOptions = document.querySelectorAll(".nav-option");
+const pages = document.querySelectorAll(".page");
+const exploreRays = document.querySelectorAll(".explore-ray");
+const categoryButtons = document.querySelectorAll(".explore-side-switcher button");
+
+const categoryPageNames = {
+    foods: "foods",
+    festivals: "festivals",
+    places: "places"
+};
+
+function updateCategorySwitcher(pageName) {
+    const isCategoryPage = ["foods", "festivals", "places"].includes(pageName);
+    document.body.classList.toggle("category-page-open", isCategoryPage);
+
+    categoryButtons.forEach(button => {
+        const selected = button.dataset.category === pageName;
+        button.classList.toggle("active", selected);
+        button.setAttribute("aria-current", selected ? "page" : "false");
+    });
+}
+
+function switchPage(pageName) {
+    pages.forEach(page => page.classList.remove("active"));
+
+    const selectedPage = document.getElementById(pageName + "Page");
+    if (selectedPage) selectedPage.classList.add("active");
+
+    navOptions.forEach(option => {
+        option.classList.remove("active");
+        if (option.dataset.nav === pageName) option.classList.add("active");
+    });
+
+    // Keep Explore highlighted while viewing one of its three categories.
+    if (["foods", "festivals", "places"].includes(pageName)) {
+        navOptions.forEach(option => {
+            option.classList.toggle("active", option.dataset.nav === "explore");
+        });
+    }
+
+    updateCategorySwitcher(pageName);
+    setExplore(false);
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function openExploreCategory(category) {
+    if (!categoryPageNames[category]) return;
+    switchPage(categoryPageNames[category]);
+}
+
+exploreRays.forEach(ray => {
+    ray.addEventListener("click", event => {
+        event.preventDefault();
+        event.stopPropagation();
+        openExploreCategory(ray.dataset.category);
+    });
+
+    ray.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            event.stopPropagation();
+            openExploreCategory(ray.dataset.category);
+        }
+    });
+});
+
+categoryButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        openExploreCategory(button.dataset.category);
+    });
+});
+
+// NAVIGATION BUTTONS
+navOptions.forEach(option => {
+    option.addEventListener("click", () => {
+        const pageName = option.dataset.nav;
+
+        if (pageName === "explore") {
+            switchPage("home");
+            setExplore(true);
+        } else {
+            switchPage(pageName);
+        }
+    });
+});
+
+// ESCAPE KEY
+
+document.addEventListener("keydown", (event) => {
+
+    if (event.key === "Escape") {
+
+        advancedBackdrop.classList.remove("show");
+        setExplore(false);
+
+    }
+
+});
+
+
+// SEARCH + ADVANCED TAG FILTERS
+
+const siteSearchInput = document.getElementById("siteSearchInput");
+const searchForm = document.getElementById("searchForm");
+const advancedSearchStatus = document.getElementById("advancedSearchStatus");
+const resetAdvancedSearch = document.getElementById("resetAdvancedSearch");
+const closeAdvancedBottom = document.getElementById("closeAdvancedBottom");
+closeAdvancedBottom.addEventListener("click", () => {
+    advancedBackdrop.classList.remove("show");
+});
+
+let selectedAdvancedTag = "";
+let activeSearchTerm = "";
+
+const festivalGrid = document.getElementById("festivalGrid");
+const placesGrid = document.getElementById("placesGrid");
+
+const festivalResultsCount = document.getElementById("festivalResultsCount");
+const placesResultsCount = document.getElementById("placesResultsCount");
+
+function displayCardTags(grid) {
+    grid.querySelectorAll(".explore-card").forEach(card => {
+        const caption = card.querySelector(".explore-card-caption");
+        if (!caption || caption.querySelector(".explore-card-tags")) return;
+        const tags = (card.dataset.tags || "").split(/\s+/).filter(Boolean);
+        if (!tags.length) return;
+        const tagContainer = document.createElement("div");
+        tagContainer.className = "explore-card-tags";
+        tags.forEach(tag => {
+            const chip = document.createElement("span");
+            chip.className = "explore-card-tag";
+            chip.textContent = tag.replace(/-/g, " ");
+            tagContainer.appendChild(chip);
+        });
+        caption.appendChild(tagContainer);
+    });
+}
+
+displayCardTags(festivalGrid);
+displayCardTags(placesGrid);
+
+function normalizeSearchText(value) {
+    return (value || "").toLowerCase().trim();
+}
+
+function cardMatchesSearch(card, term) {
+    if (!term) return true;
+    const searchableText = normalizeSearchText(
+        card.innerText + " " + (card.dataset.tags || "") + " " +
+        (card.dataset.month || "") + " " + (card.dataset.island || "")
+    );
+    return searchableText.includes(term);
+}
+
+function applyExploreFilters() {
+    const festivalMonthButton = document.querySelector("#festivalMonthFilters .explore-filter.active");
+    const placeIslandButton = document.querySelector("#placeIslandFilters .explore-filter.active");
+    const selectedMonth = festivalMonthButton ? festivalMonthButton.dataset.filter : "all";
+    const selectedIsland = placeIslandButton ? placeIslandButton.dataset.filter : "all";
+
+    let festivalMatches = 0;
+    let placeMatches = 0;
+
+    festivalGrid.querySelectorAll(".explore-card").forEach(card => {
+        const tags = normalizeSearchText(card.dataset.tags).split(/\s+/);
+        const matchesTag = !selectedAdvancedTag || tags.includes(selectedAdvancedTag);
+        const matchesMonth = selectedMonth === "all" || card.dataset.month === selectedMonth;
+        const matchesSearch = cardMatchesSearch(card, activeSearchTerm);
+        const visible = matchesTag && matchesMonth && matchesSearch;
+        card.hidden = !visible;
+        if (visible) festivalMatches++;
+    });
+
+    placesGrid.querySelectorAll(".explore-card").forEach(card => {
+        const tags = normalizeSearchText(card.dataset.tags).split(/\s+/);
+        const matchesTag = !selectedAdvancedTag || tags.includes(selectedAdvancedTag);
+        const matchesIsland = selectedIsland === "all" || card.dataset.island === selectedIsland;
+        const matchesSearch = cardMatchesSearch(card, activeSearchTerm);
+        const visible = matchesTag && matchesIsland && matchesSearch;
+        card.hidden = !visible;
+        if (visible) placeMatches++;
+    });
+
+    if (festivalResultsCount) {
+        festivalResultsCount.textContent = festivalMatches
+            ? `Showing ${festivalMatches} matching festival${festivalMatches === 1 ? "" : "s"}.`
+            : "No festivals match these filters.";
+    }
+    if (placesResultsCount) {
+        placesResultsCount.textContent = placeMatches
+            ? `Showing ${placeMatches} matching place${placeMatches === 1 ? "" : "s"}.`
+            : "No places match these filters.";
+    }
+    return { festivalMatches, placeMatches };
+}
+
+function setActiveFilterButton(containerId, selectedButton) {
+    document.querySelectorAll(`#${containerId} .explore-filter`).forEach(button => {
+        button.classList.toggle("active", button === selectedButton);
+    });
+}
+
+document.querySelectorAll("#festivalMonthFilters .explore-filter").forEach(button => {
+    button.addEventListener("click", () => {
+        setActiveFilterButton("festivalMonthFilters", button);
+        applyExploreFilters();
+    });
+});
+
+document.querySelectorAll("#placeIslandFilters .explore-filter").forEach(button => {
+    button.addEventListener("click", () => {
+        setActiveFilterButton("placeIslandFilters", button);
+        applyExploreFilters();
+    });
+});
+
+function selectAdvancedTag(button) {
+    const tag = button.dataset.tag;
+    const category = button.dataset.category;
+    const wasSelected = button.classList.contains("active");
+
+    document.querySelectorAll(".advanced-tag").forEach(tagButton => {
+        tagButton.classList.remove("active");
+    });
+
+    if (wasSelected) {
+        selectedAdvancedTag = "";
+    } else {
+        selectedAdvancedTag = tag;
+        button.classList.add("active");
+    }
+
+    activeSearchTerm = "";
+    siteSearchInput.value = "";
+	
+    const monthAll = document.querySelector('#festivalMonthFilters [data-filter="all"]');
+    const islandAll = document.querySelector('#placeIslandFilters [data-filter="all"]');
+    setActiveFilterButton("festivalMonthFilters", monthAll);
+    setActiveFilterButton("placeIslandFilters", islandAll);
+
+    const counts = applyExploreFilters();
+
+    if (selectedAdvancedTag) {
+        if (category === "festivals") {
+            switchPage("festivals");
+            advancedSearchStatus.textContent = `${counts.festivalMatches} festival(s) tagged “${tag}” found.`;
+        } else {
+            switchPage("places");
+            advancedSearchStatus.textContent = `${counts.placeMatches} place(s) tagged “${tag}” found.`;
+        }
+    } else {
+        advancedSearchStatus.textContent = "Tag filter cleared. All entries are shown.";
+    }
+}
+
+document.querySelectorAll(".advanced-tag").forEach(button => {
+    button.addEventListener("click", () => selectAdvancedTag(button));
+});
+
+resetAdvancedSearch.addEventListener("click", () => {
+    selectedAdvancedTag = "";
+    document.querySelectorAll(".advanced-tag").forEach(button => button.classList.remove("active"));
+    activeSearchTerm = "";
+    siteSearchInput.value = "";
+    setActiveFilterButton("festivalMonthFilters", document.querySelector('#festivalMonthFilters [data-filter="all"]'));
+    setActiveFilterButton("placeIslandFilters", document.querySelector('#placeIslandFilters [data-filter="all"]'));
+    applyExploreFilters();
+    advancedSearchStatus.textContent = "Filters cleared. All festivals and places are shown.";
+});
+
+function performSiteSearch() {
+    const term = normalizeSearchText(siteSearchInput.value);
+    activeSearchTerm = term;
+    selectedAdvancedTag = "";
+    document.querySelectorAll(".advanced-tag").forEach(button => button.classList.remove("active"));
+    setActiveFilterButton("festivalMonthFilters", document.querySelector('#festivalMonthFilters [data-filter="all"]'));
+    setActiveFilterButton("placeIslandFilters", document.querySelector('#placeIslandFilters [data-filter="all"]'));
+
+    const counts = applyExploreFilters();
+
+    if (!term) {
+        advancedSearchStatus.textContent = "Enter a name, location, or tag to search.";
+        return;
+    }
+
+    if (counts.festivalMatches > 0 && counts.placeMatches === 0) {
+        switchPage("festivals");
+    } else if (counts.placeMatches > 0 && counts.festivalMatches === 0) {
+        switchPage("places");
+    } else if (counts.festivalMatches > 0 && counts.placeMatches > 0) {
+        switchPage("festivals");
+    } else {
+        advancedBackdrop.classList.add("show");
+        advancedSearchStatus.textContent = `No matching festival or place found for “${term}”. Try another search.`;
+        return;
+    }
+
+    advancedBackdrop.classList.remove("show");
+}
+
+searchForm.addEventListener("submit", event => {
+    event.preventDefault();
+    performSiteSearch();
+});
+
+siteSearchInput.addEventListener("search", () => {
+    if (!siteSearchInput.value.trim()) {
+        activeSearchTerm = "";
+        applyExploreFilters();
+    }
+});
+
+applyExploreFilters();
+
+
+// =========================================
+// CONTACT PAGE - RATING POPUP
+// =========================================
+
+const ratingLaunch = document.getElementById("ratingLaunch");
+
+const ratingBackdrop = document.getElementById("ratingBackdrop");
+
+const ratingClose = document.getElementById("ratingClose");
+
+// OPEN RATING FORM
+
+ratingLaunch.addEventListener("click", () => {
+
+    ratingBackdrop.classList.add("show");
+
+});
+
+// CLOSE RATING FORM
+
+ratingClose.addEventListener("click", () => {
+
+    ratingBackdrop.classList.remove("show");
+
+});
+
+// CLOSE WHEN CLICKING OUTSIDE
+
+ratingBackdrop.addEventListener("click", (event) => {
+
+    if (event.target === ratingBackdrop) {
+
+        ratingBackdrop.classList.remove("show");
+
+    }
+
+});
+
+// =========================================
+// ESCAPE KEY
+// =========================================
+
+document.addEventListener("keydown", (event) => {
+
+    if (event.key === "Escape") {
+
+        ratingBackdrop.classList.remove("show");
+
+    }
+
+});
+
+
+// =========================================
+// GOOGLE SHEETS CONNECTION
+// =========================================
+
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxRmluUCNxMnUzPh2ZHatNS7qrGb4Sg2iSyUKOSj0j0ZJn4RaxdDOOgS_aHDOGWMDdv/exec";
+
+
+// SEND DATA TO GOOGLE SHEETS
+
+function sendToSheet(data) {
+
+    const formData = new URLSearchParams();
+
+    formData.append("payload", JSON.stringify(data));
+
+    return fetch(SCRIPT_URL, {
+
+        method: "POST",
+
+        mode: "no-cors",
+
+        body: formData
+
+    });
+
+}
+
+
+// =========================================
+// SUBMIT WEBSITE RATING
+// =========================================
+
+document.getElementById("ratingForm")
+.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    const form = event.target;
+
+    const ratingData = {
+
+        type: "rating",
+
+        design: form.elements["design"].value,
+
+        navigation: form.elements["navigation"].value,
+
+        information: form.elements["information"].value,
+
+        experience: form.elements["experience"].value
+
+    };
+
+    try {
+
+        await sendToSheet(ratingData);
+
+        alert("Thank you for rating our website!");
+
+        form.reset();
+
+        ratingBackdrop.classList.remove("show");
+
+    }
+
+    catch (error) {
+
+        alert("Unable to submit your rating. Please try again.");
+
+        console.error(error);
+
+    }
+
+});
+
+
+// =========================================
+// SUBMIT VISITOR FEEDBACK
+// =========================================
+
+document.getElementById("feedbackForm")
+.addEventListener("submit", async (event) => {
+
+    event.preventDefault();
+
+    const name =
+        document.getElementById("feedbackName").value;
+
+    const message =
+        document.getElementById("feedbackMessage").value;
+
+    const feedbackData = {
+
+        type: "feedback",
+
+        name: name,
+
+        message: message
+
+    };
+
+    try {
+
+        await sendToSheet(feedbackData);
+
+        alert("Thank you for sharing your feedback!");
+
+        event.target.reset();
+
+    }
+
+    catch (error) {
+
+        alert("Unable to submit your feedback. Please try again.");
+
+        console.error(error);
+
+    }
+
+});
+
+
+// =========================================
+// LANGUAGE SETTINGS
+// =========================================
+
+// English is currently the only available language.
+
+const languageSelect =
+    document.getElementById("languageSelect");
+
+languageSelect.value = "en";
+languageSelect.disabled = true;
+
+
+
+</script>
+
+</body>
+</html>

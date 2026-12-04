@@ -1,0 +1,1123 @@
+
+/* =========================================
+   COMPLETE DARK MODE
+========================================= */
+
+body.dark-mode {
+    --dark: #f1ead8;
+    --cream: #252938;
+    --yellow: #34384a;
+    --gold: #a98736;
+    --red: #d45b62;
+    --blue: #78a9ed;
+    --violet: #a987e8;
+
+    color: #f1ead8;
+}
+
+/* TOP AND BOTTOM BARS */
+
+body.dark-mode .topbar,
+body.dark-mode .bottom-bar {
+    background: #202432;
+    color: #f1ead8;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+body.dark-mode .nav-option {
+    color: #d8d1c2;
+}
+
+body.dark-mode .nav-option:hover,
+body.dark-mode .nav-option.active {
+    background: rgba(255,255,255,0.08);
+}
+
+body.dark-mode .nav-option.active {
+    color: #ef7777;
+    border-color: #ef7777;
+}
+
+/* SEARCH */
+
+body.dark-mode .search-container input {
+    background: #303546;
+    color: #f1ead8;
+    border-color: #454b60;
+}
+
+body.dark-mode .search-container input::placeholder {
+    color: #aaa;
+}
+
+body.dark-mode .search-container input:focus {
+    border-color: var(--blue);
+}
+
+/* BUTTONS */
+
+body.dark-mode .advanced-btn,
+body.dark-mode .feedback-submit,
+body.dark-mode .rating-submit {
+    background: #8060b8;
+    color: white;
+}
+
+body.dark-mode .advanced-btn:hover,
+body.dark-mode .feedback-submit:hover,
+body.dark-mode .rating-submit:hover {
+    background: #9674d0;
+}
+
+body.dark-mode .site-search-submit {
+    background: #397bd5;
+}
+
+/* GENERAL PANELS */
+
+body.dark-mode .welcome,
+body.dark-mode .advanced-panel,
+body.dark-mode .update-dropdown,
+body.dark-mode .update-log,
+body.dark-mode .guide-dropdown,
+body.dark-mode .guide-answer,
+body.dark-mode .email-card,
+body.dark-mode .feedback-card,
+body.dark-mode .option-card,
+body.dark-mode .rating-panel,
+body.dark-mode .explore-filter-group,
+body.dark-mode .explore-card {
+    background: rgba(37,41,56,0.96);
+    color: #f1ead8;
+    border-color: #454b60;
+}
+
+/* GENERAL TEXT */
+
+body.dark-mode .welcome h1,
+body.dark-mode .page-title,
+body.dark-mode .guide-section > h2,
+body.dark-mode .contact-section h2,
+body.dark-mode .options-section h2,
+body.dark-mode .guide-dropdown summary,
+body.dark-mode .guide-answer p,
+body.dark-mode .email-information h3,
+body.dark-mode .feedback-card label,
+body.dark-mode .option-information h3,
+body.dark-mode .rating-panel h2,
+body.dark-mode .rating-question h3,
+body.dark-mode .explore-filter-group h2,
+body.dark-mode .explore-card-caption h3,
+body.dark-mode .advanced-panel h2,
+body.dark-mode .advanced-tag-section h3 {
+    color: #f1ead8;
+}
+
+body.dark-mode .welcome p,
+body.dark-mode .guide-intro,
+body.dark-mode .contact-intro,
+body.dark-mode .options-intro,
+body.dark-mode .email-information p,
+body.dark-mode .option-information p,
+body.dark-mode .rating-description,
+body.dark-mode .explore-page-heading > p:last-child,
+body.dark-mode .explore-card-caption p,
+body.dark-mode .explore-content-note,
+body.dark-mode .advanced-panel p {
+    color: #c2c5d0;
+}
+
+/* GUIDE DROPDOWNS */
+
+body.dark-mode .guide-dropdown summary {
+    background: #34394d;
+}
+
+body.dark-mode .guide-dropdown summary:hover {
+    background: #41475e;
+}
+
+body.dark-mode .guide-dropdown[open] {
+    border-color: var(--violet);
+}
+
+body.dark-mode .guide-answer {
+    background: #292e40;
+}
+
+/* UPDATE LOG */
+
+body.dark-mode .update-log::-webkit-scrollbar-track {
+    background: #303546;
+}
+
+body.dark-mode .update-log::-webkit-scrollbar-thumb {
+    background: #a98736;
+}
+
+body.dark-mode .update-entry {
+    border-color: #454b60;
+}
+
+body.dark-mode .update-date {
+    color: #b6ad98;
+}
+
+/* GUIDE IMAGES */
+
+body.dark-mode .guide-instruction {
+    border-color: #454b60;
+}
+
+body.dark-mode .guide-instruction img {
+    background: #303546;
+    border-color: #454b60;
+}
+
+/* CONTACT PAGE */
+
+body.dark-mode .email-card,
+body.dark-mode .feedback-card {
+    border-color: #454b60;
+}
+
+body.dark-mode .feedback-card > p {
+    color: #c2c5d0;
+}
+
+body.dark-mode .feedback-card input,
+body.dark-mode .feedback-card textarea {
+    background: #1d2230;
+    color: #f1ead8;
+    border-color: #51586d;
+}
+
+body.dark-mode .feedback-card input::placeholder,
+body.dark-mode .feedback-card textarea::placeholder {
+    color: #9298a8;
+}
+
+body.dark-mode .rating-launch {
+    background: #34394d;
+    color: #f1ead8;
+    border-color: #555d75;
+}
+
+body.dark-mode .rating-launch:hover {
+    background: #41475e;
+}
+
+body.dark-mode .rating-launch small {
+    color: #c2c5d0;
+}
+
+body.dark-mode .rating-question {
+    border-color: #454b60;
+}
+
+/* RATING POPUP */
+
+body.dark-mode .rating-panel {
+    background: #252938;
+}
+
+body.dark-mode .rating-backdrop {
+    background: rgba(0,0,0,0.82);
+}
+
+body.dark-mode .star-rating label {
+    color: #626879;
+}
+
+body.dark-mode .star-rating input:checked ~ label,
+body.dark-mode .star-rating label:hover,
+body.dark-mode .star-rating label:hover ~ label {
+    color: var(--gold);
+}
+
+/* OPTIONS PAGE */
+
+body.dark-mode .option-card {
+    border-color: #454b60;
+}
+
+body.dark-mode .option-icon {
+    background: #41475e;
+    color: #f1ead8;
+}
+
+body.dark-mode .language-selection select {
+    background: #303546;
+    color: #aaa;
+    border-color: #555d75;
+}
+
+body.dark-mode .development-label {
+    background: #40334f;
+    color: #d1b8ff;
+}
+
+/* ADVANCED SEARCH */
+
+body.dark-mode .advanced-panel {
+    background: #252938;
+}
+
+body.dark-mode .advanced-tag-section {
+    background: #303546;
+    border-color: #454b60;
+}
+
+body.dark-mode .advanced-tag {
+    background: #41475e;
+    color: #f1ead8;
+    border-color: #555d75;
+}
+
+body.dark-mode .advanced-tag.active {
+    background: var(--violet);
+    color: white;
+}
+
+body.dark-mode .advanced-x {
+    background: #41475e;
+    color: #f1ead8;
+}
+
+body.dark-mode .advanced-search-status {
+    color: #f1ead8;
+}
+
+body.dark-mode .advanced-reset {
+    color: #c1a5f5;
+    border-color: #a987e8;
+}
+
+/* EXPLORE CATEGORY PAGES */
+
+body.dark-mode .explore-filter-group {
+    background: #252938;
+    border-color: #454b60;
+}
+
+body.dark-mode .explore-filter {
+    background: #34394d;
+    color: #f1ead8;
+    border-color: #555d75;
+}
+
+body.dark-mode .explore-filter.active {
+    background: var(--violet);
+    color: white;
+}
+
+body.dark-mode .explore-card {
+    background: #252938;
+    border-color: #454b60;
+}
+
+body.dark-mode .explore-card img {
+    background: #303546;
+}
+
+body.dark-mode .explore-card-tag,
+body.dark-mode .explore-card-caption .card-tag {
+    background: #41475e;
+    color: #f1ead8;
+    border-color: #555d75;
+}
+
+/* SIDE CATEGORY SWITCHER */
+
+body.dark-mode .explore-side-switcher {
+    background: #202432;
+}
+
+body.dark-mode .explore-side-switcher button {
+    background: #34394d;
+    color: #f1ead8;
+    border-color: #555d75;
+}
+
+body.dark-mode .explore-side-switcher button.active {
+    background: var(--red);
+    color: white;
+}
+
+/* CLOSE BUTTONS */
+
+body.dark-mode .close-explore {
+    background: #34394d;
+    color: #f1ead8;
+}
+
+/* FORM ELEMENTS */
+
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+    color-scheme: dark;
+}
+
+
+/* =========================================
+   SINULOG PAGE - DARK MODE
+========================================= */
+
+body.dark-mode {
+    background-color: #1c2030;
+    color: #f1ead8;
+}
+
+/* TOP BAR */
+
+body.dark-mode .topbar {
+    background: #202432;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+}
+
+body.dark-mode .back-btn {
+    background: #41475e;
+    color: #f1ead8;
+}
+
+body.dark-mode .back-btn:hover {
+    background: #d45b62;
+}
+
+/* VIDEO */
+
+body.dark-mode video {
+    border-color: #555d75;
+    background: #202432;
+}
+
+/* INFORMATION BOXES */
+
+body.dark-mode .info-box {
+    background: #292e40;
+    color: #f1ead8;
+    border-color: #555d75;
+    box-shadow: 4px 4px 0 #151925;
+}
+
+/* DIVIDER */
+
+body.dark-mode hr {
+    border-color: #555d75;
+}
+
+/* FOOTER */
+
+body.dark-mode footer {
+    background: #202432;
+}
+
+/* NAVIGATION BUTTONS */
+
+body.dark-mode .navigation .btn-gallery {
+    background: #665f38;
+    color: #fff4c7;
+}
+
+body.dark-mode .navigation .btn-route {
+    background: #315b91;
+    color: white;
+}
+
+body.dark-mode .navigation .btn-necessities {
+    background: #963f48;
+    color: white;
+}
+
+/* BUTTON HOVER */
+
+body.dark-mode .navigation a:hover {
+    filter: brightness(1.2);
+}
+
+/* SMOOTH TRANSITIONS */
+
+body,
+.topbar,
+footer,
+.info-box,
+.back-btn,
+.navigation a {
+    transition: background-color 0.25s ease,
+                color 0.25s ease,
+                border-color 0.25s ease;
+}
+
+
+/* =========================================
+   GALLERY PAGE - DARK MODE
+========================================= */
+
+body.dark-mode {
+    background: #1c2030;
+    color: #f1ead8;
+}
+
+/* TOP BAR */
+
+body.dark-mode .topbar {
+    background: #202432;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode .back-btn {
+    background: #41475e;
+    color: #f1ead8;
+}
+
+body.dark-mode .back-btn:hover {
+    background: #d45b62;
+}
+
+/* PAGE HEADING */
+
+body.dark-mode .gallery-header {
+    border-bottom-color: #a98736;
+}
+
+body.dark-mode .gallery-header h1 {
+    color: #f1ead8;
+}
+
+/* CATEGORY HEADINGS */
+
+body.dark-mode .category-heading h2 {
+    color: #f1ead8;
+}
+
+body.dark-mode .category-heading::after {
+    background: linear-gradient(
+        to right,
+        #a98736,
+        #d45b62,
+        transparent
+    );
+}
+
+/* GALLERY CARDS */
+
+body.dark-mode .gallery-card {
+    background: #292e40;
+    border-color: #41475e;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .gallery-card:hover {
+    box-shadow: 0 9px 22px rgba(0, 0, 0, 0.45);
+}
+
+/* CARD TEXT */
+
+body.dark-mode .card-info h3 {
+    color: #f1ead8;
+}
+
+body.dark-mode .vlog-action {
+    color: #f07880;
+}
+
+/* PHOTO AND VIDEO BACKGROUNDS */
+
+body.dark-mode .photo-button,
+body.dark-mode .vlog-link {
+    background: #303546;
+}
+
+/* VLOG PLAY BUTTON */
+
+body.dark-mode .vlog-play {
+    background: rgba(45, 75, 120, 0.95);
+    border-color: #f1ead8;
+}
+
+/* PHOTO VIEWER */
+
+body.dark-mode .photo-lightbox {
+    background: rgba(10, 12, 20, 0.96);
+}
+
+body.dark-mode .lightbox-close {
+    color: #f1ead8;
+}
+
+/* FOOTER */
+
+body.dark-mode .gallery-footer {
+    color: #b9bdca;
+    border-top-color: #41475e;
+}
+
+/* SMOOTH TRANSITIONS */
+
+body,
+.topbar,
+.gallery-card,
+.card-info h3,
+.gallery-header,
+.category-heading h2,
+.back-btn,
+.vlog-action,
+.gallery-footer {
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+
+/* =========================================
+   SINULOG ROUTE MAP - DARK MODE
+========================================= */
+
+/* MAIN PAGE */
+
+body.dark-mode {
+    --background: #1c2030;
+    --brown: #f1ead8;
+    --light-brown: #c4c8d4;
+    color: #f1ead8;
+    background: var(--background);
+}
+
+/* TOP BAR */
+
+body.dark-mode .topbar {
+    background: #202432;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode .back-btn {
+    background: #41475e;
+    color: #f1ead8;
+}
+
+body.dark-mode .back-btn:hover {
+    background: #d45b62;
+}
+
+/* HEADINGS */
+
+body.dark-mode .heading h1,
+body.dark-mode .content-card h2,
+body.dark-mode .map-card h2 {
+    color: #f1ead8;
+}
+
+body.dark-mode .heading p:last-child,
+body.dark-mode .map-heading p {
+    color: #b9bdca;
+}
+
+body.dark-mode .eyebrow {
+    color: #f07880;
+}
+
+/* MAIN CONTENT CARDS */
+
+body.dark-mode .content-card,
+body.dark-mode .map-card {
+    background: #252938;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.25);
+}
+
+/* INPUTS AND SELECT */
+
+body.dark-mode #accommodationSelect,
+body.dark-mode #customRouteForm input {
+    background: #303546;
+    color: #f1ead8;
+    border-color: #505970;
+    color-scheme: dark;
+}
+
+body.dark-mode #customRouteForm input:disabled {
+    background: #252b3b;
+    color: #aeb5c5;
+}
+
+/* HOTEL DETAILS */
+
+body.dark-mode .accommodation-details {
+    background: #303546;
+    border-color: #505970;
+}
+
+body.dark-mode .accommodation-info h3 {
+    color: #f1ead8;
+}
+
+body.dark-mode .accommodation-info p {
+    color: #c4c8d4;
+}
+
+body.dark-mode .accommodation-info a {
+    color: #85baff;
+}
+
+/* HOTEL PRICE */
+
+body.dark-mode .hotel-price {
+    background: #252938;
+    border-left-color: #a98736;
+}
+
+body.dark-mode .hotel-price span,
+body.dark-mode .hotel-price p {
+    color: #aeb5c5;
+}
+
+body.dark-mode .hotel-price h2 {
+    color: #f07880;
+}
+
+/* HOTEL DETAILS GRID */
+
+body.dark-mode .hotel-detail {
+    background: #252938;
+}
+
+body.dark-mode .hotel-detail strong,
+body.dark-mode .hotel-amenities > strong {
+    color: #f1ead8;
+}
+
+body.dark-mode .hotel-detail span {
+    color: #c4c8d4;
+}
+
+/* AMENITIES */
+
+body.dark-mode .amenity-tag {
+    background: #303c52;
+    color: #9bc5ff;
+    border-color: #465c7c;
+}
+
+/* ROUTE BUTTONS */
+
+body.dark-mode .route-button {
+    background: #303c52;
+    color: #c6dcff;
+    border-color: #465c7c;
+}
+
+body.dark-mode .route-button:hover {
+    background: #3a4b66;
+    border-color: #78a9ed;
+}
+
+body.dark-mode .route-button.selected {
+    background: #665b32;
+    color: #fff1bd;
+    border-color: #a98736;
+}
+
+/* GOOGLE MAPS BUTTON */
+
+body.dark-mode .google-button {
+    background: #b94b55;
+    color: white;
+}
+
+body.dark-mode .google-button:disabled {
+    opacity: 0.45;
+}
+
+/* MAP CONTAINER */
+
+body.dark-mode #map {
+    background: #303546;
+}
+
+/* MAP LEGEND AND NOTES */
+
+body.dark-mode .legend {
+    color: #c4c8d4;
+}
+
+body.dark-mode .map-note {
+    color: #aeb5c5;
+}
+
+/* PLACES ALONG ROUTE */
+
+body.dark-mode .place-card {
+    background: #292e40;
+    border-color: #414b63;
+}
+
+body.dark-mode .place-card strong {
+    color: #f1ead8;
+}
+
+body.dark-mode .place-category {
+    color: #b69ae8;
+}
+
+body.dark-mode .place-card p {
+    color: #b9bdca;
+}
+
+body.dark-mode .place-card button {
+    background: #303c52;
+    color: #c6dcff;
+}
+
+body.dark-mode .place-card button:hover {
+    background: #3a4b66;
+}
+
+/* CUSTOM ROUTE FORM */
+
+body.dark-mode .custom-route > p {
+    color: #b9bdca;
+}
+
+body.dark-mode #customRouteForm label {
+    color: #f1ead8;
+}
+
+body.dark-mode #customRouteForm button {
+    background: #315b91;
+    color: white;
+}
+
+body.dark-mode #customRouteForm button:hover {
+    background: #3c70ad;
+}
+
+/* MAP POPUPS */
+
+body.dark-mode .maplibregl-popup-content {
+    background: #292e40;
+    color: #f1ead8;
+}
+
+body.dark-mode .maplibregl-popup-tip {
+    border-top-color: #292e40;
+}
+
+body.dark-mode .maplibregl-popup-close-button {
+    color: #f1ead8;
+}
+
+/* MAP CONTROLS */
+
+body.dark-mode .maplibregl-ctrl-group {
+    background: #292e40;
+    border-color: #505970;
+}
+
+body.dark-mode .maplibregl-ctrl-group button {
+    background-color: #292e40;
+}
+
+body.dark-mode .maplibregl-ctrl-group button span {
+    filter: invert(1);
+}
+
+/* SMOOTH TRANSITIONS */
+
+body,
+.topbar,
+.content-card,
+.map-card,
+.accommodation-details,
+.hotel-price,
+.hotel-detail,
+.place-card,
+.back-btn,
+.route-button,
+.amenity-tag,
+#customRouteForm input,
+#accommodationSelect {
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+
+/* =========================================================
+   DARK MODE — ROUTE EXPLORER
+   Add this at the VERY BOTTOM of route-explorer.css
+========================================================= */
+
+body.dark-mode {
+    --yellow: #34384a;
+    --red: #e36b70;
+    --blue: #82afea;
+    --violet: #b294e8;
+    --brown: #f1ead8;
+    --light-brown: #d0c8b7;
+    --background: #202432;
+    --light-blue: #30394d;
+    --muted: #a6b0c2;
+
+    background: var(--background);
+    color: var(--light-brown);
+}
+
+/* TOP BAR */
+body.dark-mode .topbar {
+    background: #303546;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+body.dark-mode .back-btn {
+    background: #555d70;
+    color: #ffffff;
+}
+
+body.dark-mode .back-btn:hover {
+    background: var(--red);
+}
+
+/* PAGE SWITCH */
+body.dark-mode .page-switch {
+    background: #292f40;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.2);
+}
+
+body.dark-mode .switch-button {
+    color: #e1e5ed;
+}
+
+body.dark-mode .switch-button:hover {
+    background: #353e52;
+}
+
+body.dark-mode .switch-button.active {
+    background: #41485a;
+    color: #ffe17a;
+    border-color: #a98736;
+}
+
+/* CONTENT CARDS AND MAP CARD */
+body.dark-mode .content-card,
+body.dark-mode .map-card {
+    background: #292f40;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.2);
+}
+
+body.dark-mode .content-card h2,
+body.dark-mode .map-card h2 {
+    color: #f1ead8;
+}
+
+body.dark-mode .content-card p,
+body.dark-mode .map-card p {
+    color: #a6b0c2;
+}
+
+/* SECTION NUMBER */
+body.dark-mode .section-number {
+    background: #303d55;
+    color: #82afea;
+}
+
+/* FORM LABELS AND DROPDOWN */
+body.dark-mode label {
+    color: #f1ead8;
+}
+
+body.dark-mode select,
+body.dark-mode input {
+    background: #353c4e;
+    color: #f1ead8;
+    border-color: #505a70;
+    color-scheme: dark;
+}
+
+body.dark-mode select:focus,
+body.dark-mode input:focus {
+    border-color: #82afea;
+    box-shadow: 0 0 0 3px rgba(130, 175, 234, 0.15);
+}
+
+/* SELECTED LOCATION */
+body.dark-mode .selected-location {
+    background: #38384a;
+    border-left-color: #c5a34b;
+}
+
+body.dark-mode .selected-location h3 {
+    color: #f1ead8;
+}
+
+body.dark-mode .location-symbol {
+    color: #f1ead8;
+}
+
+/* RESULT COUNT */
+body.dark-mode .result-count {
+    background: #303d55;
+    color: #82afea;
+}
+
+/* NECESSITY CARDS */
+body.dark-mode .place-card {
+    background: #303647;
+    border-color: #454e62;
+    color: #f1ead8;
+}
+
+body.dark-mode .place-card:hover {
+    background: #39445a;
+    border-color: #82afea;
+}
+
+body.dark-mode .place-card.selected {
+    background: #403750;
+    border-color: #b294e8;
+}
+
+body.dark-mode .place-copy strong {
+    color: #f1ead8;
+}
+
+body.dark-mode .place-copy small {
+    color: #a6b0c2;
+}
+
+body.dark-mode .place-icon {
+    background: #303d55;
+    color: #82afea;
+}
+
+body.dark-mode .place-arrow {
+    color: #e36b70;
+}
+
+/* MAP */
+body.dark-mode #map {
+    background: #303647;
+}
+
+/* Keep the map markers' original colors */
+body.dark-mode .marker-yellow {
+    background: #ffdc39;
+}
+
+body.dark-mode .marker-blue {
+    background: #2465a8;
+}
+
+body.dark-mode .marker-violet {
+    background: #7854a8;
+}
+
+/* MAP LEGEND */
+body.dark-mode .legend {
+    color: #b5bfd0;
+}
+
+/* MAP BUTTON */
+body.dark-mode .google-button {
+    background: #c94e55;
+    color: #ffffff;
+}
+
+body.dark-mode .google-button:hover:not(:disabled) {
+    background: #a83d45;
+}
+
+body.dark-mode .google-button:disabled {
+    opacity: 0.4;
+}
+
+/* MAP POPUPS */
+body.dark-mode .maplibregl-popup-content {
+    background: #303647;
+    color: #f1ead8;
+}
+
+body.dark-mode .maplibregl-popup-tip {
+    border-top-color: #303647;
+    border-bottom-color: #303647;
+}
+
+body.dark-mode .maplibregl-popup-close-button {
+    color: #f1ead8;
+}
+
+/* MAP CONTROLS */
+body.dark-mode .maplibregl-ctrl-group {
+    background: #303647;
+}
+
+body.dark-mode .maplibregl-ctrl-group button {
+    background-color: #303647;
+}
+
+body.dark-mode .maplibregl-ctrl-group button span {
+    filter: invert(1);
+}
+
+/* SELECTED PLACE DETAILS */
+body.dark-mode .details-card {
+    background: #292f40;
+}
+
+body.dark-mode .details-icon {
+    background: #403750;
+    color: #b294e8;
+}
+
+body.dark-mode .details-empty h2 {
+    color: #f1ead8;
+}
+
+body.dark-mode .details-top h2 {
+    color: #f1ead8;
+}
+
+body.dark-mode .detail-category {
+    color: #82afea !important;
+}
+
+/* TAGS */
+body.dark-mode .tag {
+    background: #303d55;
+    color: #82afea;
+}
+
+/* ROUTE SUMMARY */
+body.dark-mode .route-summary {
+    background: #38384a;
+}
+
+body.dark-mode .route-summary strong {
+    color: #f1ead8;
+}
+
+/* TEXT */
+body.dark-mode .eyebrow {
+    color: #e36b70;
+}
+
+body.dark-mode .mini-label {
+    color: #a6b0c2;
+}
+
+body.dark-mode .data-note {
+    color: #a6b0c2 !important;
+}
+
+body.dark-mode .empty-message {
+    color: #a6b0c2;
+}
+
+/* RESPONSIVE ELEMENTS */
+@media (max-width: 700px) {
+    body.dark-mode .content-card,
+    body.dark-mode .map-card {
+        background: #292f40;
+    }
+}

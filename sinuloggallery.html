@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colors of the Philippines</title>
+    <link rel="stylesheet" href="gallerystyle.css">
+	<link rel="stylesheet" href="darkmode.css">
+	<script src="darkmode.js" defer></script>
+</head>
+
+<body>
+
+	<header class="topbar">
+	<a href="sinulogmain.html" class="back-btn">
+		➜
+	</a>
+
+	</header>
+	
+    <main class="gallery-page">
+
+        <header class="gallery-header">
+            <h1>Gallery</h1>
+        </header>
+
+        <!-- PHOTOS -->
+        <section class="gallery-category" id="photos">
+            <div class="category-heading">
+                <h2>Photos</h2>
+            </div>
+
+            <div class="gallery-grid">
+                <article class="gallery-card">
+                    <button class="photo-button" type="button"
+                            data-full-image="Images/Si.jpeg">
+                        <img src="Images/Si.jpeg"
+                             alt="na" loading="lazy">
+                    </button>
+                    <div class="card-info">
+                        <h3>Image 1</h3>
+                    </div>
+                </article>
+				
+				<article class="gallery-card">
+                    <button class="photo-button" type="button"
+                            data-full-image="Images/Sin.jpeg">
+                        <img src="Images/Sin.jpeg"
+                             alt="na" loading="lazy">
+                    </button>
+                    <div class="card-info">
+                        <h3>Image 2</h3>
+                    </div>
+                </article>            
+        </section>
+ <!-- VIDEOS -->
+        <section class="gallery-category" id="videos">
+            <div class="category-heading">
+                <h2>Videos</h2>
+            </div>
+
+            <div class="gallery-grid">
+                <article class="gallery-card">
+                    <div class="video-frame">
+                        <video controls playsinline>
+                            <source src="Videos/telegram_video.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="card-info">
+                        <h3>Video 1</h3>
+                    </div>
+                </article>
+
+                <article class="gallery-card">
+                    <div class="video-frame">
+                        <video controls playsinline>
+                            <source src="Videos/telegram_video(2).mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="card-info">
+                        <h3>Video 2</h3>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+       
+
+        <!-- TRAVEL VLOGS -->
+        <section class="gallery-category" id="travel-vlogs">
+            <div class="category-heading">
+                <h2>Travel Vlogs</h2>
+            </div>
+
+            <div class="gallery-grid">
+              <article class="gallery-card">
+    <a class="vlog-link" href="https://www.youtube.com/watch?v=s0lkk2_qqHo" 
+       target="_blank" rel="noopener">
+        <img src="https://img.youtube.com/vi/s0lkk2_qqHo/hqdefault.jpg" 
+             alt="Sinulog 2026 Cebu City" 
+             loading="lazy">
+        <span class="vlog-play">▶</span>
+    </a>
+    <div class="card-info">
+        <h3>Sinulog 2026 Cebu City: What It’s REALLY Like (First Time)</h3>
+        <a class="vlog-action" href="https://www.youtube.com/watch?v=s0lkk2_qqHo" 
+           target="_blank" rel="noopener">Watch vlog ↗</a>
+    </div>
+</article>
+   </section>
+
+
+        <footer class="gallery-footer">
+            Colors of the Philippines · Gallery
+        </footer>
+    </main>
+
+    <!-- PHOTO VIEWER -->
+    <div class="photo-lightbox" id="photoLightbox"
+         role="dialog" aria-modal="true" aria-label="Photo viewer">
+        <button class="lightbox-close" id="lightboxClose"
+                type="button" aria-label="Close photo viewer">&times;</button>
+        <img id="lightboxImage" src="" alt="">
+    </div>
+
+    <script>
+        // Open a larger version of a photo when its thumbnail is clicked.
+        const photoLightbox = document.getElementById("photoLightbox");
+        const lightboxImage = document.getElementById("lightboxImage");
+        const lightboxClose = document.getElementById("lightboxClose");
+
+        document.querySelectorAll(".photo-button").forEach(button => {
+            button.addEventListener("click", () => {
+                lightboxImage.src = button.dataset.fullImage;
+                lightboxImage.alt = button.querySelector("img").alt;
+                photoLightbox.classList.add("open");
+            });
+        });
+
+        function closePhotoLightbox() {
+            photoLightbox.classList.remove("open");
+            lightboxImage.src = "";
+        }
+
+        lightboxClose.addEventListener("click", closePhotoLightbox);
+
+        photoLightbox.addEventListener("click", event => {
+            if (event.target === photoLightbox) {
+                closePhotoLightbox();
+            }
+        });
+
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape") {
+                closePhotoLightbox();
+            }
+        });
+
+        // Request fullscreen when a gallery video starts playing.
+        // If fullscreen is unavailable, the video continues in its normal player.
+        document.querySelectorAll(".gallery-card video").forEach(video => {
+            video.addEventListener("play", async () => {
+                try {
+                    if (!document.fullscreenElement && video.requestFullscreen) {
+                        await video.requestFullscreen();
+                    } else if (
+                        !document.fullscreenElement &&
+                        video.webkitEnterFullscreen
+                    ) {
+                        video.webkitEnterFullscreen();
+                    }
+                } catch (error) {
+                    // Fullscreen may be restricted by the browser or device.
+                }
+            });
+        });
+		
+document.querySelectorAll(".vlog-link").forEach(link => {
+    const videoURL = link.href;
+
+    const video = document.createElement("video");
+    video.src = videoURL;
+    video.preload = "metadata";
+    video.muted = true;
+    video.crossOrigin = "anonymous";
+
+    video.addEventListener("loadeddata", () => {
+        video.currentTime = 1;
+    });
+
+    video.addEventListener("seeked", () => {
+        const canvas = document.createElement("canvas");
+
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+
+        const context = canvas.getContext("2d");
+        context.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+        const thumbnail = document.createElement("img");
+        thumbnail.src = canvas.toDataURL("image/jpeg");
+        thumbnail.alt = "Travel vlog thumbnail";
+
+        link.innerHTML = "";
+        link.appendChild(thumbnail);
+
+        video.removeAttribute("src");
+        video.load();
+    });
+
+    video.addEventListener("error", () => {
+        console.error("Could not generate thumbnail:", videoURL);
+    });
+});
+    </script>
+</body>
+</html>
